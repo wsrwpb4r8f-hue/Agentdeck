@@ -1,0 +1,45 @@
+{
+  "name": "agentdeck",
+  "productName": "AgentDeck",
+  "version": "0.4.0",
+  "description": "AgentDeck — 本地优先的多 AI 账号隔离工作台、多模型并行群聊与本地 MCP 工具台（开源 Apache-2.0）",
+  "license": "Apache-2.0",
+  "author": "AgentDeck Contributors",
+  "homepage": "https://github.com/agentdeck/agentdeck",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "npm run typecheck && node scripts/lint.mjs",
+    "test": "vitest run",
+    "build:renderer": "vite build",
+    "build:main": "node scripts/build-main.mjs",
+    "build:web": "npm run build:renderer && node scripts/build-server.mjs",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:main",
+    "dev": "npm run build && electron .",
+    "start": "electron .",
+    "start:node": "node dist/server/server.cjs",
+    "dist": "npm run build && electron-builder --publish never",
+    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run build && electron-builder --mac dmg --x64 --arm64 --publish never",
+    "dist:linux": "npm run build && electron-builder --linux AppImage --x64 --publish never",
+    "verify": "npm run lint && npm test && npm run build && node scripts/build-server.mjs && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "jsdom": "^28.1.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "yaml": "2.9.1"
+  }
+}

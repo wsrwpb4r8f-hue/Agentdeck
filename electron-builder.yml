@@ -1,0 +1,59 @@
+appId: io.agentdeck.app
+productName: AgentDeck
+copyright: Copyright © 2026 AgentDeck Contributors
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+asar: true
+compression: normal
+npmRebuild: false
+# Never auto-publish from the local build; releases are created by the CI release job.
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+  artifactName: AgentDeck-${version}-win-${arch}-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AgentDeck
+  artifactName: AgentDeck-${version}-win-${arch}-setup.${ext}
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.productivity
+  icon: build/icon.png
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  artifactName: AgentDeck-${version}-mac-${arch}.${ext}
+
+dmg:
+  title: AgentDeck ${version}
+  artifactName: AgentDeck-${version}-mac-${arch}.${ext}
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  icon: build/icon.png
+  category: Utility
+  maintainer: AgentDeck Contributors <agentdeck@users.noreply.github.com>
+  executableName: agentdeck
+  artifactName: AgentDeck-${version}-linux-${arch}.${ext}

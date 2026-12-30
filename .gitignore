@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+release/
+out/
+*.tsbuildinfo
+
+# logs & temp
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local runtime data / secrets (never commit backups containing API keys or cookies)
+*.agentdeck.json
+.agentdeck/
+.env
+.env.*
